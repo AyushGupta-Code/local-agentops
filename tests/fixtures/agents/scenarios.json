@@ -1,0 +1,264 @@
+{
+  "How do I reset my password?": {
+    "evidence": [
+      {
+        "chunk_id": "password-reset-chunk",
+        "document_id": "password-reset-doc",
+        "source_type": "document",
+        "score": 0.95,
+        "rank": 1,
+        "text": "Use the reset link and check spam.",
+        "title": "password-reset",
+        "citation": {
+          "chunk_id": "password-reset-chunk",
+          "document_id": "password-reset-doc",
+          "source_type": "document",
+          "title": "password-reset",
+          "locator": "section 1",
+          "snippet": "Use the reset link and check spam."
+        }
+      }
+    ],
+    "transient_failures": 0,
+    "response": {
+      "answer": "Use the reset link and check spam.",
+      "cited_chunk_ids": [
+        "password-reset-chunk"
+      ]
+    }
+  },
+  "What is the retention policy?": {
+    "evidence": [
+      {
+        "chunk_id": "retention-policy-chunk",
+        "document_id": "retention-policy-doc",
+        "source_type": "document",
+        "score": 0.95,
+        "rank": 1,
+        "text": "Retain support records for 90 days.",
+        "title": "retention-policy",
+        "citation": {
+          "chunk_id": "retention-policy-chunk",
+          "document_id": "retention-policy-doc",
+          "source_type": "document",
+          "title": "retention-policy",
+          "locator": "section 1",
+          "snippet": "Retain support records for 90 days."
+        }
+      }
+    ],
+    "transient_failures": 0,
+    "response": {
+      "answer": "Retain support records for 90 days.",
+      "cited_chunk_ids": [
+        "retention-policy-chunk"
+      ]
+    }
+  },
+  "Summarize this document": {
+    "evidence": [
+      {
+        "chunk_id": "summary-chunk",
+        "document_id": "summary-doc",
+        "source_type": "document",
+        "score": 0.95,
+        "rank": 1,
+        "text": "The service requires identity verification.",
+        "title": "summary",
+        "citation": {
+          "chunk_id": "summary-chunk",
+          "document_id": "summary-doc",
+          "source_type": "document",
+          "title": "summary",
+          "locator": "section 1",
+          "snippet": "The service requires identity verification."
+        }
+      }
+    ],
+    "transient_failures": 0,
+    "response": {
+      "answer": "The service requires identity verification.",
+      "cited_chunk_ids": [
+        "summary-chunk"
+      ]
+    }
+  },
+  "Extract the owner": {
+    "evidence": [
+      {
+        "chunk_id": "extraction-chunk",
+        "document_id": "extraction-doc",
+        "source_type": "document",
+        "score": 0.95,
+        "rank": 1,
+        "text": "The owner is Maya.",
+        "title": "extraction",
+        "citation": {
+          "chunk_id": "extraction-chunk",
+          "document_id": "extraction-doc",
+          "source_type": "document",
+          "title": "extraction",
+          "locator": "section 1",
+          "snippet": "The owner is Maya."
+        }
+      }
+    ],
+    "transient_failures": 0,
+    "response": {
+      "answer": "The owner is Maya.",
+      "cited_chunk_ids": [
+        "extraction-chunk"
+      ]
+    }
+  },
+  "Draft a reply to customer": {
+    "evidence": [
+      {
+        "chunk_id": "reply-chunk",
+        "document_id": "reply-doc",
+        "source_type": "document",
+        "score": 0.95,
+        "rank": 1,
+        "text": "Please use the reset link.",
+        "title": "reply",
+        "citation": {
+          "chunk_id": "reply-chunk",
+          "document_id": "reply-doc",
+          "source_type": "document",
+          "title": "reply",
+          "locator": "section 1",
+          "snippet": "Please use the reset link."
+        }
+      }
+    ],
+    "transient_failures": 0,
+    "response": {
+      "answer": "Please use the reset link.",
+      "cited_chunk_ids": [
+        "reply-chunk"
+      ]
+    }
+  },
+  "Find a similar ticket": {
+    "evidence": [
+      {
+        "chunk_id": "similar-ticket-chunk",
+        "document_id": "similar-ticket-doc",
+        "source_type": "support_ticket",
+        "score": 0.95,
+        "rank": 1,
+        "text": "Reset incident",
+        "title": "similar-ticket",
+        "citation": {
+          "chunk_id": "similar-ticket-chunk",
+          "document_id": "similar-ticket-doc",
+          "source_type": "support_ticket",
+          "title": "similar-ticket",
+          "locator": "section 1",
+          "snippet": "Reset incident"
+        }
+      }
+    ],
+    "transient_failures": 0,
+    "response": {
+      "answer": "Reset incident",
+      "cited_chunk_ids": [
+        "similar-ticket-chunk"
+      ]
+    }
+  },
+  "Where is the missing article?": {
+    "evidence": [],
+    "transient_failures": 0,
+    "response": {
+      "answer": "Unavailable.",
+      "cited_chunk_ids": [
+        "empty-evidence-chunk"
+      ]
+    }
+  },
+  "How do I recover access?": {
+    "evidence": [
+      {
+        "chunk_id": "retry-recovery-chunk",
+        "document_id": "retry-recovery-doc",
+        "source_type": "document",
+        "score": 0.95,
+        "rank": 1,
+        "text": "Use the recovery code.",
+        "title": "retry-recovery",
+        "citation": {
+          "chunk_id": "retry-recovery-chunk",
+          "document_id": "retry-recovery-doc",
+          "source_type": "document",
+          "title": "retry-recovery",
+          "locator": "section 1",
+          "snippet": "Use the recovery code."
+        }
+      }
+    ],
+    "transient_failures": 1,
+    "response": {
+      "answer": "Use the recovery code.",
+      "cited_chunk_ids": [
+        "retry-recovery-chunk"
+      ]
+    }
+  },
+  "How do I recover unavailable data?": {
+    "evidence": [
+      {
+        "chunk_id": "retry-exhaustion-chunk",
+        "document_id": "retry-exhaustion-doc",
+        "source_type": "document",
+        "score": 0.95,
+        "rank": 1,
+        "text": "No usable response.",
+        "title": "retry-exhaustion",
+        "citation": {
+          "chunk_id": "retry-exhaustion-chunk",
+          "document_id": "retry-exhaustion-doc",
+          "source_type": "document",
+          "title": "retry-exhaustion",
+          "locator": "section 1",
+          "snippet": "No usable response."
+        }
+      }
+    ],
+    "transient_failures": 3,
+    "response": {
+      "answer": "Unavailable.",
+      "cited_chunk_ids": [
+        "retry-exhaustion-chunk"
+      ]
+    }
+  },
+  "How do I check a citation?": {
+    "evidence": [
+      {
+        "chunk_id": "fabricated-citation-chunk",
+        "document_id": "fabricated-citation-doc",
+        "source_type": "document",
+        "score": 0.95,
+        "rank": 1,
+        "text": "Unsupported output.",
+        "title": "fabricated-citation",
+        "citation": {
+          "chunk_id": "fabricated-citation-chunk",
+          "document_id": "fabricated-citation-doc",
+          "source_type": "document",
+          "title": "fabricated-citation",
+          "locator": "section 1",
+          "snippet": "Unsupported output."
+        }
+      }
+    ],
+    "transient_failures": 0,
+    "response": {
+      "answer": "Unsupported output.",
+      "cited_chunk_ids": [
+        "invented"
+      ]
+    }
+  }
+}

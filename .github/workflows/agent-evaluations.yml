@@ -1,0 +1,44 @@
+name: Agent evaluations
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  regression:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+          cache: pip
+      - run: pip install -e '.[dev]'
+      - name: Test pipeline and reliability behavior
+        run: pytest -q
+      - name: Lint evaluation infrastructure
+        run: >-
+          ruff check app/orchestration/runtime.py app/evaluation/agents.py
+          app/evaluation/jobs.py app/evaluation/simulation.py scripts/evaluate_agents.py
+          scripts/evaluation_worker.py scripts/promote_annotations.py tests/test_agent_evaluations.py
+      - name: Type-check evaluation infrastructure
+        run: >-
+          mypy --follow-imports=silent app/orchestration/runtime.py app/evaluation/agents.py
+          app/evaluation/jobs.py app/evaluation/simulation.py
+      - name: Gate synthetic golden trajectories
+        run: >-
+          python -m scripts.evaluate_agents
+          --scenarios tests/fixtures/agents/scenarios.json
+          --output data/eval/reports/agents.json
+          --review-queue data/eval/reports/review.jsonl
+      - name: Upload evaluation and annotation artifacts
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: agent-evaluation-report
+          path: data/eval/reports/

@@ -1,0 +1,238 @@
+{
+  "dataset_name": "agent-golden",
+  "version": "1",
+  "cases": [
+    {
+      "case_id": "password-reset",
+      "request": {
+        "query": "How do I reset my password?",
+        "collection_name": "agent-golden"
+      },
+      "expected_task": "document_qa",
+      "expected_tools": [
+        "plan",
+        "retrieve",
+        "generate"
+      ],
+      "expected_terms": [
+        "reset link",
+        "spam"
+      ],
+      "expected_failure": null,
+      "reference_answer": "Use the reset link and check spam.",
+      "expected_document_ids": [
+        "password-reset-doc"
+      ],
+      "labels": [
+        "document_qa",
+        "happy-path"
+      ]
+    },
+    {
+      "case_id": "retention-policy",
+      "request": {
+        "query": "What is the retention policy?",
+        "collection_name": "agent-golden"
+      },
+      "expected_task": "policy_lookup",
+      "expected_tools": [
+        "plan",
+        "retrieve",
+        "generate"
+      ],
+      "expected_terms": [
+        "90 days"
+      ],
+      "expected_failure": null,
+      "reference_answer": "Retain support records for 90 days.",
+      "expected_document_ids": [
+        "retention-policy-doc"
+      ],
+      "labels": [
+        "policy_lookup",
+        "happy-path"
+      ]
+    },
+    {
+      "case_id": "summary",
+      "request": {
+        "query": "Summarize this document",
+        "collection_name": "agent-golden"
+      },
+      "expected_task": "summarization",
+      "expected_tools": [
+        "plan",
+        "retrieve",
+        "generate"
+      ],
+      "expected_terms": [
+        "identity verification"
+      ],
+      "expected_failure": null,
+      "reference_answer": "The service requires identity verification.",
+      "expected_document_ids": [
+        "summary-doc"
+      ],
+      "labels": [
+        "summarization",
+        "happy-path"
+      ]
+    },
+    {
+      "case_id": "extraction",
+      "request": {
+        "query": "Extract the owner",
+        "collection_name": "agent-golden"
+      },
+      "expected_task": "field_extraction",
+      "expected_tools": [
+        "plan",
+        "retrieve",
+        "generate"
+      ],
+      "expected_terms": [
+        "Maya"
+      ],
+      "expected_failure": null,
+      "reference_answer": "The owner is Maya.",
+      "expected_document_ids": [
+        "extraction-doc"
+      ],
+      "labels": [
+        "field_extraction",
+        "happy-path"
+      ]
+    },
+    {
+      "case_id": "reply",
+      "request": {
+        "query": "Draft a reply to customer",
+        "collection_name": "agent-golden"
+      },
+      "expected_task": "reply_drafting",
+      "expected_tools": [
+        "plan",
+        "retrieve",
+        "generate"
+      ],
+      "expected_terms": [
+        "reset link"
+      ],
+      "expected_failure": null,
+      "reference_answer": "Please use the reset link.",
+      "expected_document_ids": [
+        "reply-doc"
+      ],
+      "labels": [
+        "reply_drafting",
+        "happy-path"
+      ]
+    },
+    {
+      "case_id": "similar-ticket",
+      "request": {
+        "query": "Find a similar ticket",
+        "collection_name": "agent-golden"
+      },
+      "expected_task": "ticket_similarity",
+      "expected_tools": [
+        "plan",
+        "retrieve"
+      ],
+      "expected_terms": [],
+      "expected_failure": null,
+      "reference_answer": "Reset incident",
+      "expected_document_ids": [
+        "similar-ticket-doc"
+      ],
+      "labels": [
+        "ticket_similarity",
+        "happy-path"
+      ]
+    },
+    {
+      "case_id": "empty-evidence",
+      "request": {
+        "query": "Where is the missing article?",
+        "collection_name": "agent-golden"
+      },
+      "expected_task": "document_qa",
+      "expected_tools": [
+        "plan",
+        "retrieve"
+      ],
+      "expected_terms": [],
+      "expected_failure": "empty_retrieval",
+      "reference_answer": null,
+      "expected_document_ids": [],
+      "labels": [
+        "document_qa",
+        "failure-handling"
+      ]
+    },
+    {
+      "case_id": "retry-recovery",
+      "request": {
+        "query": "How do I recover access?",
+        "collection_name": "agent-golden"
+      },
+      "expected_task": "document_qa",
+      "expected_tools": [
+        "plan",
+        "retrieve",
+        "generate"
+      ],
+      "expected_terms": [
+        "recovery code"
+      ],
+      "expected_failure": null,
+      "reference_answer": "Use the recovery code.",
+      "expected_document_ids": [
+        "retry-recovery-doc"
+      ],
+      "labels": [
+        "document_qa",
+        "failure-handling"
+      ]
+    },
+    {
+      "case_id": "retry-exhaustion",
+      "request": {
+        "query": "How do I recover unavailable data?",
+        "collection_name": "agent-golden"
+      },
+      "expected_task": "document_qa",
+      "expected_tools": [
+        "plan"
+      ],
+      "expected_terms": [],
+      "expected_failure": "TimeoutError",
+      "reference_answer": null,
+      "expected_document_ids": [],
+      "labels": [
+        "document_qa",
+        "failure-handling"
+      ]
+    },
+    {
+      "case_id": "fabricated-citation",
+      "request": {
+        "query": "How do I check a citation?",
+        "collection_name": "agent-golden"
+      },
+      "expected_task": "document_qa",
+      "expected_tools": [
+        "plan",
+        "retrieve"
+      ],
+      "expected_terms": [],
+      "expected_failure": "ValueError",
+      "reference_answer": "Unsupported output.",
+      "expected_document_ids": [],
+      "labels": [
+        "document_qa",
+        "failure-handling"
+      ]
+    }
+  ]
+}
