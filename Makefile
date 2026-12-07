@@ -1,4 +1,4 @@
-.PHONY: install run test lint format
+.PHONY: install run test lint format evals eval-worker
 
 install:
 	pip install -e .[dev]
@@ -8,6 +8,12 @@ run:
 
 test:
 	pytest
+
+evals:
+	python -m scripts.evaluate_agents --scenarios tests/fixtures/agents/scenarios.json
+
+eval-worker:
+	python -m scripts.evaluation_worker
 
 lint:
 	ruff check app tests

@@ -1,11 +1,36 @@
 # local-agentops
 
-Local-first AI Knowledge Ops platform for private documents and support-ticket style data. The project ingests local sources, parses and chunks them, builds retrieval indexes, runs grounded local question answering with citations, and exposes both a FastAPI API and a minimal demo page. The codebase is organized as a modular backend so each pipeline stage can be inspected, tested, and extended independently.
+Local-first platform for **LLM-powered agentic workflows and evaluation infrastructure** over private documents and support tickets. It combines hybrid retrieval and citation-grounded generation with bounded tool use, deterministic planning and orchestration, context management, trajectory analysis, automated graders, golden datasets, and regression suites. A FastAPI backend exposes the workflows and a durable evaluation job queue.
+
+The project demonstrates backend and reliability patterns through executable code and simulated environments. Live LLM execution uses Ollama. Production deployment, large-scale distributed operation, and classical ML training are not established by this repository.
+
+## Agent evaluation and backend engineering
+
+- **Evaluation systems:** versioned datasets, golden cases, answer/evidence expectations, routing metrics, trajectory-level evals, and optional **LLM-as-judge** correctness and groundedness graders.
+- **Regression suites in CI:** deterministic simulated tools and model responses, per-case regression checks, dataset fingerprint validation, JSON reports, and human review artifacts.
+- **Agentic systems:** tool use, deterministic planning, workflow orchestration, bounded request-local memory and context management, and explicit failure handling.
+- **Trajectory analysis and observability for LLM applications:** actual tool attempts, latency, retry counts, context identifiers, failure modes, and per-label evaluation slices.
+- **Backend services and pipelines:** FastAPI endpoints and a SQLite evaluation queue with atomic claims, idempotency keys, expiring leases, heartbeat renewal, and stale-worker fencing.
+- **Human-in-the-loop labeling and annotation:** export failed cases for review and promote explicitly approved corrections into a new golden dataset version.
+- **Online/offline eval parity:** the live `/api/agent/run` endpoint and offline evaluator share the same execution runtime and trace contract.
+
+Run the simulated agent evaluation suite without a model server:
+
+```bash
+python -m scripts.evaluate_agents \
+  --scenarios tests/fixtures/agents/scenarios.json \
+  --output data/eval/reports/agents.json
+```
+
+Omit `--scenarios` and supply a dataset for your indexed corpus to evaluate live retrieval and generation. Add `--judge-model <ollama-model>` to enable the LLM judge. Synthetic results validate the harness and failure handling; they do not measure live model quality.
+
+See the [evaluation design and operating guide](docs/agent-evaluations.md) for metrics, regression gates, live evaluations, queued workers, annotation workflows, tradeoffs, and a capability map.
 
 ## Quickstart
 
 ```bash
-cd /mnt/d/projects/local-agentops
+git clone https://github.com/AyushGupta-Code/local-agentops.git
+cd local-agentops
 conda create -n local-agentops python=3.11
 conda activate local-agentops
 pip install -e .[dev]
@@ -52,7 +77,8 @@ Open `http://127.0.0.1:8000/` for the demo UI and `http://127.0.0.1:8000/docs` f
 - Hybrid retrieval over vector and lexical candidates with explicit provenance.
 - Simple reranking via weighted normalized merging of vector and lexical scores.
 - Prompt assembly and grounded answer generation with citation preservation.
-- Validation and evaluation harnesses for citation checks, answer-structure checks, and benchmark recording.
+- Validation and evaluation harnesses for citation checks, answer-structure checks, golden agent cases, trajectory grading, optional LLM-as-judge, and CI regression gates.
+- Durable background evaluation jobs with lease recovery and human review exports.
 - FastAPI endpoints plus a lightweight demo page for grounded query inspection.
 
 ## Architecture Overview
@@ -184,7 +210,8 @@ Why this is the preferred path:
 Clone or open the repo:
 
 ```bash
-cd /mnt/d/projects/local-agentops
+git clone https://github.com/AyushGupta-Code/local-agentops.git
+cd local-agentops
 ```
 
 Create the Conda environment:
@@ -644,6 +671,9 @@ Check the query response `trace_metadata` first:
 
 ## Known Gaps / TODOs
 
+- Evaluation workers currently share a local SQLite database. Multi-host distributed systems, large-scale data processing frameworks, and production load testing remain future work.
+- Classical ML model training, feature engineering, deployment, and model monitoring are not implemented.
+- Live trajectories are persisted for inspection; automatic live-traffic sampling, grading, and telemetry export are not implemented.
 - Ollama is the only live local generation backend currently implemented. `llama.cpp`, `vLLM`, and other providers still need concrete adapters.
 - Retrieval currently uses a local manifest-based in-memory vector flow and lexical scoring; there is no persisted FAISS build/load path yet.
 - Reranking is still a transparent weighted normalized merge of vector and lexical candidates, not a separate learned reranker.

@@ -5,7 +5,7 @@ build-backend = "setuptools.build_meta"
 [project]
 name = "local-agentops"
 version = "0.1.0"
-description = "Local-first AI Knowledge Ops platform scaffold."
+description = "Local-first agentic workflows, trajectory observability, and LLM evaluation infrastructure."
 readme = "README.md"
 requires-python = ">=3.11"
 license = { text = "MIT" }
@@ -30,6 +30,7 @@ dev = [
   "pytest-cov>=5.0.0,<6.0.0",
   "ruff>=0.6.0,<1.0.0",
   "mypy>=1.11.0,<2.0.0",
+  "httpx>=0.27.0,<0.29.0",
 ]
 
 [tool.setuptools]

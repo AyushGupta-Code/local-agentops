@@ -3,11 +3,13 @@
 from pathlib import Path
 from typing import Any
 
-from fastapi import APIRouter, FastAPI, HTTPException, Request
+from fastapi import APIRouter, FastAPI, Header, HTTPException, Request
 from fastapi.responses import HTMLResponse
 
 from app.chunking.service import ChunkingService
 from app.core.config import get_settings
+from app.evaluation.agents import AgentEvaluator, AgentReport, AgentSuite
+from app.evaluation.jobs import EvaluationQueue
 from app.evaluation.service import EvaluationService
 from app.generation.service import GenerationService
 from app.indexing.service import IndexingService
@@ -29,12 +31,47 @@ from app.models.schemas import (
     RetrievalExecutionResponse,
     RetrievalRequest,
 )
+from app.orchestration.runtime import AgentRuntime, AgentTrace
 from app.orchestration.service import OrchestrationService
 from app.parsing.service import ParsingService
 from app.retrieval.service import RetrievalService
 from app.storage.service import LocalFileStorageService
 
 router = APIRouter(tags=["system"])
+
+
+@router.post("/agent/run", response_model=AgentTrace)
+def run_agent(request: Request, payload: QueryExecutionRequest) -> AgentTrace:
+    """Run the bounded workflow and persist a trajectory for online failure analysis."""
+    return AgentRuntime(generation=_get_generation_service(request.app)).run(payload, persist=True)
+
+
+@router.post("/evaluation/agents", response_model=AgentReport)
+def evaluate_agents(request: Request, payload: AgentSuite) -> AgentReport:
+    """Evaluate golden cases with the same runtime used by live agent requests."""
+    return AgentEvaluator(AgentRuntime(
+        generation=_get_generation_service(request.app)
+    )).run(payload)
+
+
+@router.post("/evaluation/jobs", status_code=202)
+def enqueue_evaluation(payload: AgentSuite, idempotency_key: str = Header()) -> dict[str, str]:
+    """Queue a live evaluation; workers claim jobs using expiring ownership leases."""
+    queue = EvaluationQueue(get_settings().resolve_eval_data_path("jobs.sqlite"))
+    try:
+        job_id = queue.enqueue(payload, idempotency_key)
+    except ValueError as exc:
+        raise HTTPException(status_code=409, detail=str(exc)) from exc
+    return {"job_id": job_id}
+
+
+@router.get("/evaluation/jobs/{job_id}")
+def get_evaluation_job(job_id: str) -> dict[str, Any]:
+    queue = EvaluationQueue(get_settings().resolve_eval_data_path("jobs.sqlite"))
+    job = queue.get(job_id)
+    if job is None:
+        raise HTTPException(status_code=404, detail="Evaluation job not found")
+    return job
 
 
 @router.get("/health", response_model=HealthResponse)
